@@ -660,7 +660,6 @@ def sanitize_profile(raw, name):
         nudge_x, nudge_y = 0, 0
     return {
         "name": str(name)[:80],
-        "enabled": bool(raw.get("enabled", True)),
         "model": raw.get("model") if raw.get("model") in MODELS else DEFAULTS["model"],
         "color": color.upper() if HEX_RE.match(color) else DEFAULTS["color"],
         "size": size,
@@ -827,7 +826,6 @@ class Plugin:
                 {
                     "appid": k,
                     "name": v["name"],
-                    "enabled": v["enabled"],
                     "model": v["model"],
                     "color": v["color"],
                     "size": v["size"],
@@ -1017,7 +1015,6 @@ class Plugin:
         nx, ny = s["nudge"].get(s["model"], [0, 0])
         s["profiles"][str(appid)[:20]] = sanitize_profile(
             {
-                "enabled": s["enabled"],
                 "model": s["model"],
                 "color": s["color"],
                 "size": s["size"],
@@ -1053,7 +1050,7 @@ class Plugin:
         if not self.settings["auto_apply"] or not prof:
             return self.state()
         merged = dict(self.settings)
-        merged["enabled"] = prof["enabled"]
+        # O perfil guarda só a aparência; ligar/desligar a mira é sempre escolha do usuário.
         merged["model"] = prof["model"]
         merged["color"] = prof["color"]
         merged["size"] = prof["size"]
