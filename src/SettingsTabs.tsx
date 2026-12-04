@@ -69,6 +69,12 @@ export function TabbedSettings({ children, capturing, header, onHelp }: { childr
           </Focusable>
         </PanelSectionRow>
         <PanelSectionRow><div className="xh-tab-hint">{t("L1 / R1 · trocar guia")}</div></PanelSectionRow>
+      </PanelSection>
+      {header?.(active)}
+      <div key={active} id={`xh-panel-${active}`} role="tabpanel" aria-labelledby={`xh-tab-${active}`} className="xh-tab-panel">
+        {children(active)}
+      </div>
+      <PanelSection>
         <PanelSectionRow>
           <Focusable className="xh-help" role="button" onClick={() => { if (!capturing) onHelp?.(active); }}>
             <span className="xh-help-key" aria-hidden="true">?</span>
@@ -76,10 +82,6 @@ export function TabbedSettings({ children, capturing, header, onHelp }: { childr
           </Focusable>
         </PanelSectionRow>
       </PanelSection>
-      {header?.(active)}
-      <div key={active} id={`xh-panel-${active}`} role="tabpanel" aria-labelledby={`xh-tab-${active}`} className="xh-tab-panel">
-        {children(active)}
-      </div>
     </Focusable>
   );
 }

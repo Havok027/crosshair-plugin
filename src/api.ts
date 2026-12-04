@@ -46,7 +46,6 @@ export interface HotkeyState {
 export interface ProfileInfo {
   appid: string;
   name: string;
-  enabled: boolean;
   model: string;
   color: string; // RRGGBB, sem "#"
   size: number;

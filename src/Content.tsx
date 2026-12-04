@@ -274,9 +274,6 @@ export function Content() {
           header={(tab) => tab === "appearance" ? (
           <SettingsSection>
             <PanelSectionRow>
-              <CrosshairPreview settings={settings} lines={currentModel.lines} label={modelLabel(currentModel.id, t)} />
-            </PanelSectionRow>
-            <PanelSectionRow>
               <QuickControls
                 enabled={settings.enabled}
                 size={settings.size}
@@ -290,6 +287,9 @@ export function Content() {
             </PanelSectionRow>
             <PanelSectionRow>
               <div className="xh-hint">{t("Substitui o overlay de desempenho (MangoHud).")}</div>
+            </PanelSectionRow>
+            <PanelSectionRow>
+              <CrosshairPreview settings={settings} lines={currentModel.lines} label={modelLabel(currentModel.id, t)} />
             </PanelSectionRow>
             <PanelSectionRow>
               <StatusTable

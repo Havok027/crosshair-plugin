@@ -170,7 +170,6 @@ export function ProfileTable(props: {
   const t = useTranslation();
   const { profile, settings, gameOpen } = props;
   const same =
-    profile.enabled === settings.enabled &&
     profile.model === settings.model &&
     profile.size === settings.size &&
     profile.color.toUpperCase() === settings.color.toUpperCase() &&
@@ -190,7 +189,6 @@ export function ProfileTable(props: {
         { label: t("Opacidade"), value: profile.opacity + "%" },
         { label: t("Contorno"), value: outlineText(profile, t) },
         { label: t("Posição"), value: profile.nudge_x + ", " + profile.nudge_y },
-        { label: t("Mira ao aplicar"), value: profile.enabled ? t("Ativo") : t("Desligado") },
         { label: t("Aplicação automática"), value: settings.auto_apply ? t("Ativo") : t("Desligado") },
         { label: t("Situação"), value: same ? t("Igual ao ajuste atual") : t("Diferente do ajuste atual") },
       ]}
