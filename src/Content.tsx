@@ -258,7 +258,6 @@ export function Content() {
         <style>{STYLES}</style>
 
         <div className="xh-header">
-          <div className="xh-header-bar" />
           <div className="xh-header-title">Crosshair</div>
           <div className="xh-header-sub">
             {(settings.enabled ? t("Crosshair ativo") : t("Crosshair desligado")) + " • " + modelLabel(currentModel.id, t)}

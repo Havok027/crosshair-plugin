@@ -15,7 +15,6 @@ export const STYLES = `
 
 /* Cabeçalho: barra roxa brilhante, título branco e subtítulo cinza */
 .xh-header { margin: 0 0 10px; padding: 0 2px; }
-.xh-header-bar { height: 4px; border-radius: 4px; margin: 0 0 10px; background: var(--xh-purple); box-shadow: 0 0 10px 1px rgba(123,44,191,0.85), 0 0 22px 3px rgba(123,44,191,0.45); }
 .xh-header-title { font-size: 16px; font-weight: 700; color: #ffffff; line-height: 1.2; }
 .xh-header-sub { margin-top: 2px; font-size: 12px; color: var(--xh-muted); }
 

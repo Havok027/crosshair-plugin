@@ -284,7 +284,7 @@ test("header has the glowing purple bar, white title and soft gray subtitle", as
   const classes = (node) => (node.props.className ?? "").split(" ");
   const find = (name) => collect(tree, "appearance", (n) => classes(n).includes(name));
   assert.equal(find("xh-header").length, 1);
-  assert.equal(find("xh-header-bar").length, 1);
+  assert.equal(find("xh-header-bar").length, 0);
   assert.equal(find("xh-header-title").length, 1);
   assert.equal(find("xh-header-sub").length, 1);
 });
@@ -476,7 +476,8 @@ test("styles give selected and focused controls different looks", () => {
   assert.ok(!STYLES.includes(".xh-tab.xh-selected::after"));
   assert.ok(!STYLES.includes(".xh-size.xh-active::before"));
   assert.ok(!STYLES.includes("✓"));
-  for (const needle of ["#7B2CBF", "rgba(255,255,255,0.04)", "1px solid", "border-radius: 10px", ".xh-header-bar"]) assert.ok(STYLES.includes(needle), needle);
+  for (const needle of ["#7B2CBF", "rgba(255,255,255,0.04)", "1px solid", "border-radius: 10px"]) assert.ok(STYLES.includes(needle), needle);
+  assert.ok(!STYLES.includes(".xh-header-bar"));
 });
 
 test("Help bar opens the help of the active tab by touch only, never with Y", () => {
