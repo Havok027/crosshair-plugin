@@ -195,6 +195,7 @@ Logs: `~/homebrew/logs/Crosshair/`.
 | **1.8.0** | Dropdowns apply on the first tap; the panel no longer jumps to the top on its own; purple header bar |
 | **1.8.1** | Preview: crosshairs with a vertical part (cross, diamond, etc.) now aligned |
 | **1.8.2** | Activation buttons first and Help last; crosshair always starts off; profiles save appearance only |
+| **1.8.3** | Removed the purple line from the header |
 | **1.7.14** | New look: translucent cards, sections with summaries and a live crosshair preview |
 | **1.7.13** | Dropdown no longer resets tab or closes the QAM |
 | **1.7.12** | Cross and Diamond fixed · # style removed · safer list selection |
